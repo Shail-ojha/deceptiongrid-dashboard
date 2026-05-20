@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DeceptionGrid AI Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>DeceptionGrid AI Dashboard</h1>
+
+    <div class="stats">
+      <div class="card"><h2>Total Attacks</h2><p>{{ total_attacks }}</p></div>
+      <div class="card"><h2>Unique Attackers</h2><p>{{ unique_ips }}</p></div>
+      <div class="card"><h2>Most Targeted Service</h2><p>{{ top_port }}</p></div>
+    </div>
+
+    <h2>Active Alerts</h2>
+    <div id="alertsPanel"></div>
+
+    <h2>Attack Counts by Port</h2>
+    <canvas id="attackChart"></canvas>
+
+    <h2>Unique IP Distribution</h2>
+    <canvas id="ipChart"></canvas>
+
+    <h2>Attack Trend</h2>
+    <canvas id="trendChart"></canvas>
+
+    <div id="liveFeed">
+      <h2>Live Attack Feed</h2>
+      <ul id="feedList"></ul>
+    </div>
+
+    <h2>Attack Timeline</h2>
+    <ul id="timeline"></ul>
+
+    <h2>Latest Attack Location</h2>
+    <div id="map"></div>
+
+    <div id="securityPanel">
+      <h2>Security Recommendations</h2>
+      <ul id="recommendations"></ul>
+    </div>
+  </div>
+
+  <script type="text/javascript">
+    const ports = {{ ports|tojson }};
+    const counts = {{ counts|tojson }};
+    const ips = {{ ips|tojson }};
+  </script>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
+
+
+
+
+
+
